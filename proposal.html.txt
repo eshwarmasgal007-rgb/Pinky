@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eshwar ❤️ Pinky – Proposal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 90%;
+      animation: popIn 0.8s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover { transform: scale(1.08); }
+    #yesBtn { background: #4caf50; color: white; }
+    #noBtn {
+      background: #f44336;
+      color: white;
+      position: relative;
+    }
+    .hidden { display: none; }
+    .hearts {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+    .share {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <h1 id="title">Hey Pinky ❤️</h1>
+    <p id="text">Before I ask something VERY important…</p>
+    <div id="buttons">
+      <button id="yesBtn">Okay 😇</button>
+      <button id="noBtn">No 😈</button>
+    </div>
+    <p id="finalMessage" class="hidden"></p>
+    <div id="share" class="share hidden">Share this moment on WhatsApp 💬</div>
+  </div>
+
+  <script>
+    const questions = [
+      "Do you promise to tolerate Eshwar’s bad jokes forever?",
+      "Will you still love him when he snores like a tractor?",
+      "Are you 100% sure you are clicking YES?",
+      "Last question… ready?"
+    ];
+
+    let step = 0;
+
+    const text = document.getElementById('text');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const finalMessage = document.getElementById('finalMessage');
+    const buttons = document.getElementById('buttons');
+    const title = document.getElementById('title');
+    const music = document.getElementById('bgMusic');
+    const hearts = document.getElementById('hearts');
+    const share = document.getElementById('share');
+
+    yesBtn.addEventListener('click', () => {
+      music.play();
+      if (step < questions.length) {
+        text.textContent = questions[step];
+        step++;
+      } else {
+        title.textContent = "Pinky, She Said YES! 💍❤️";
+        text.classList.add('hidden');
+        buttons.classList.add('hidden');
+        finalMessage.classList.remove('hidden');
+        finalMessage.innerHTML = "Eshwar has one final question…<br><br><strong>Will you marry me?</strong> 💖";
+        share.classList.remove('hidden');
+        startHearts();
+      }
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.textContent = '❤️';
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+
+    share.addEventListener('click', () => {
+      const message = encodeURIComponent("She said YES! 💍❤️ Pinky & Eshwar forever!");
+      window.open(`https://wa.me/?text=${message}`, '_blank');
+    });
+  </script>
+</body>
+</html>
